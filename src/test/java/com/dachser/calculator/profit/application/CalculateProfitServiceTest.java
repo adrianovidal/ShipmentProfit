@@ -76,7 +76,7 @@ class CalculateProfitServiceTest {
         when(profitCalculationRepository.findById(same(shipmentId)))
             .thenReturn(Optional.of(profitCalculation));
 
-        var profit = calculateProfitService.getProfit(shipmentId);
+        var profit = calculateProfitService.findProfit(shipmentId);
         assertThat(profit)
             .isNotNull();
 
@@ -88,7 +88,7 @@ class CalculateProfitServiceTest {
         when(profitCalculationRepository.findById(any()))
             .thenReturn(Optional.empty());
 
-        assertThatThrownBy(() -> calculateProfitService.getProfit(shipmentId))
+        assertThatThrownBy(() -> calculateProfitService.findProfit(shipmentId))
             .isInstanceOf(ProfitCalculationNotFoundException.class);
 
         verify(profitCalculationRepository).findById(any());

@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import static org.springframework.http.HttpStatus.BAD_REQUEST;
 import static org.springframework.http.HttpStatus.NOT_FOUND;
 import static org.springframework.http.ResponseEntity.status;
 
@@ -17,16 +18,21 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(ProfitCalculationNotFoundException.class)
     public ResponseEntity<ErrorResponseDTO> notFoundProfitCalculation(ProfitCalculationNotFoundException ex) {
-        return status(NOT_FOUND).body(buildErrorResponseDTO(ex, NOT_FOUND));
+        return status(NOT_FOUND).body(buildErrorResponseDTO(ex.getMessage(), NOT_FOUND));
     }
 
     @ExceptionHandler(ShipmentNotFoundException.class)
     public ResponseEntity<ErrorResponseDTO> notFoundShipment(ShipmentNotFoundException ex) {
-        return status(NOT_FOUND).body(buildErrorResponseDTO(ex, NOT_FOUND));
+        return status(NOT_FOUND).body(buildErrorResponseDTO(ex.getMessage(), NOT_FOUND));
     }
 
-    private ErrorResponseDTO buildErrorResponseDTO(Exception ex, HttpStatus httpStatus) {
-        var errorDetail = new ErrorDetail(httpStatus, ex.getMessage());
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<ErrorResponseDTO> badRequestIllegalArgument(IllegalArgumentException ex) {
+        return status(BAD_REQUEST).body(buildErrorResponseDTO(ex.getMessage(), BAD_REQUEST));
+    }
+
+    private ErrorResponseDTO buildErrorResponseDTO(String message, HttpStatus httpStatus) {
+        var errorDetail = new ErrorDetail(httpStatus, message);
         return new ErrorResponseDTO(errorDetail);
     }
 }

@@ -29,7 +29,7 @@ public class CalculateProfitService {
         return profitCalculation;
     }
 
-    public ProfitCalculationEntity getProfit(UUID shipmentId) {
+    public ProfitCalculationEntity findProfit(UUID shipmentId) {
         return profitCalculationRepository.findById(shipmentId)
             .orElseThrow(() -> new ProfitCalculationNotFoundException(shipmentId, "Profit calculation not found."));
     }
