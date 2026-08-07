@@ -29,7 +29,7 @@ public class ShipmentController {
 
     @GetMapping("/{id}/profit")
     public ResponseEntity<ProfitCalculationEntity> getProfit(@PathVariable("id") String id) {
-        var profitCalculation = calculateProfitService.calc(UUID.fromString(id));
+        var profitCalculation = calculateProfitService.getProfit(UUID.fromString(id));
         return ResponseEntity.ok(profitCalculation);
     }
 }

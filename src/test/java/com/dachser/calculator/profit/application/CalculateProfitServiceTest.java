@@ -1,5 +1,6 @@
 package com.dachser.calculator.profit.application;
 
+import com.dachser.calculator.profit.application.exception.ProfitCalculationNotFoundException;
 import com.dachser.calculator.profit.application.exception.ShipmentNotFoundException;
 import com.dachser.calculator.profit.application.mocks.ProfitCalculationMock;
 import com.dachser.calculator.profit.application.mocks.ShipmentMock;
@@ -17,6 +18,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.util.Optional;
 import java.util.UUID;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.same;
 import static org.mockito.Mockito.*;
@@ -66,5 +68,29 @@ class CalculateProfitServiceTest {
         verify(shipmentRepository).findById(same(shipmentId));
         verify(profitCalculator).calculate(same(shipmentEntity.get()));
         verify(profitCalculationRepository).save(any());
+    }
+
+    @Test
+    void shouldFindProfitCalculation() {
+        var profitCalculation = ProfitCalculationMock.build();
+        when(profitCalculationRepository.findById(same(shipmentId)))
+            .thenReturn(Optional.of(profitCalculation));
+
+        var profit = calculateProfitService.getProfit(shipmentId);
+        assertThat(profit)
+            .isNotNull();
+
+        verify(profitCalculationRepository).findById(any());
+    }
+
+    @Test
+    void shouldThrowEmptyExceptionWhenNotFound() {
+        when(profitCalculationRepository.findById(any()))
+            .thenReturn(Optional.empty());
+
+        assertThatThrownBy(() -> calculateProfitService.getProfit(shipmentId))
+            .isInstanceOf(ProfitCalculationNotFoundException.class);
+
+        verify(profitCalculationRepository).findById(any());
     }
 }

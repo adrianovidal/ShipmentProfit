@@ -1,5 +1,6 @@
 package com.dachser.calculator.profit.application;
 
+import com.dachser.calculator.profit.application.exception.ProfitCalculationNotFoundException;
 import com.dachser.calculator.profit.application.exception.ShipmentNotFoundException;
 import com.dachser.calculator.profit.domain.profit.ProfitCalculator;
 import com.dachser.calculator.profit.infrastructure.entity.ProfitCalculationEntity;
@@ -26,5 +27,10 @@ public class CalculateProfitService {
         var profitCalculation = profitCalculator.calculate(shipment);
         profitCalculationRepository.save(profitCalculation);
         return profitCalculation;
+    }
+
+    public ProfitCalculationEntity getProfit(UUID shipmentId) {
+        return profitCalculationRepository.findById(shipmentId)
+            .orElseThrow(() -> new ProfitCalculationNotFoundException(shipmentId, "Profit calculation not found."));
     }
 }
