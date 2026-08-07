@@ -1,6 +1,7 @@
-package com.dachser.calculator.profit.application;
+package com.dachser.calculator.profit.application.profit;
 
 import com.dachser.calculator.profit.application.mocks.ShipmentMock;
+import com.dachser.calculator.profit.domain.profit.ProfitCalculator;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.parallel.Execution;

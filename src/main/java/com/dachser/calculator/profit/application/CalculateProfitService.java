@@ -1,6 +1,9 @@
 package com.dachser.calculator.profit.application;
 
 import com.dachser.calculator.profit.application.exception.ShipmentNotFoundException;
+import com.dachser.calculator.profit.domain.profit.ProfitCalculator;
+import com.dachser.calculator.profit.infrastructure.entity.ProfitCalculationEntity;
+import com.dachser.calculator.profit.infrastructure.persistence.ProfitCalculationRepository;
 import com.dachser.calculator.profit.infrastructure.persistence.ShipmentRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -13,11 +16,15 @@ public class CalculateProfitService {
 
     private final ShipmentRepository shipmentRepository;
     private final ProfitCalculator profitCalculator;
+    private final ProfitCalculationRepository profitCalculationRepository;
 
-    public void calc(UUID shipmentId) {
+    public ProfitCalculationEntity calc(UUID shipmentId) {
         var shipment = shipmentRepository.findById(shipmentId)
-            .orElseThrow(() -> new ShipmentNotFoundException(shipmentId));
+            .orElseThrow(() -> new ShipmentNotFoundException(shipmentId, "Shipment not found."));
 
-        var ProfitCalculation = profitCalculator.calculate(shipment);
+        // Calculation the profit or loss and save the result
+        var profitCalculation = profitCalculator.calculate(shipment);
+        profitCalculationRepository.save(profitCalculation);
+        return profitCalculation;
     }
 }

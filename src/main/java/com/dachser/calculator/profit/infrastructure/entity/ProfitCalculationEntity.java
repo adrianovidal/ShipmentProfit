@@ -19,22 +19,12 @@ import java.util.UUID;
 public class ProfitCalculationEntity {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private UUID id;
 
-    @OneToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(
-        name = "shipment_id",
-        nullable = false,
-        unique = true,
-        foreignKey = @ForeignKey(name = "fk_profit_shipment")
-    )
-    private ShipmentEntity shipment;
-
-    @Column(nullable = false, precision = 19, scale = 2)
+    @Column(name = "total_income", nullable = false, precision = 19, scale = 2)
     private BigDecimal totalIncome;
 
-    @Column(nullable = false, precision = 19, scale = 2)
+    @Column(name = "total_cost", nullable = false, precision = 19, scale = 2)
     private BigDecimal totalCost;
 
     @Column(nullable = false, precision = 19, scale = 2)
@@ -44,6 +34,6 @@ public class ProfitCalculationEntity {
     @Enumerated(EnumType.STRING)
     private IncomeType status;
 
-    @Column(name = "created_at")
-    private Instant createdAt;
+    @Column(name = "calculated_at")
+    private Instant calculatedAt;
 }

@@ -1,12 +1,12 @@
 package com.dachser.calculator.profit.api.shipment;
 
+import com.dachser.calculator.profit.api.shipment.dto.ProfitResponse;
 import com.dachser.calculator.profit.application.CalculateProfitService;
+import com.dachser.calculator.profit.application.mapper.ProfitResponseMapper;
+import com.dachser.calculator.profit.infrastructure.entity.ProfitCalculationEntity;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
 
@@ -16,10 +16,20 @@ import java.util.UUID;
 public class ShipmentController {
 
     private final CalculateProfitService calculateProfitService;
+    private final ProfitResponseMapper mapper;
 
     @PostMapping("/{id}/calculate-profit")
-    public ResponseEntity<String> calculateProfit(@PathVariable("id") String id) {
-        calculateProfitService.calc(UUID.fromString(id));
-        return ResponseEntity.ok(id);
+    public ResponseEntity<ProfitResponse> calculateProfit(@PathVariable("id") String id) {
+        var profitCalculation = calculateProfitService.calc(UUID.fromString(id)); //Invalid UUID will run an IllegalArgumentException
+        // Convert the result using a mapper to ProfitResponse
+        return ResponseEntity.ok(
+            mapper.toResponse(profitCalculation)
+        );
+    }
+
+    @GetMapping("/{id}/profit")
+    public ResponseEntity<ProfitCalculationEntity> getProfit(@PathVariable("id") String id) {
+        var profitCalculation = calculateProfitService.calc(UUID.fromString(id));
+        return ResponseEntity.ok(profitCalculation);
     }
 }

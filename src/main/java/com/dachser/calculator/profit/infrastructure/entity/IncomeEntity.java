@@ -19,16 +19,10 @@ import java.util.UUID;
 public class IncomeEntity {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private UUID id;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(
-        name = "shipment_id",
-        nullable = false,
-        foreignKey = @ForeignKey(name = "fk_income_shipment")
-    )
-    private ShipmentEntity shipmentEntityId;
+    @Column(name = "shipment_id", nullable = false)
+    private UUID shipmentId;
 
     @Column(nullable = false)
     private BigDecimal amount;
