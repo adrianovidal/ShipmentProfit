@@ -35,6 +35,7 @@ public class CostService {
             Instant.now()
         );
 
+        // Mapper to create a Cost entity
         var costEntity = costMapper.toEntity(cost);
         costEntity = costsRepository.save(costEntity);
 

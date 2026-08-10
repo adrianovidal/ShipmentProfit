@@ -34,6 +34,7 @@ public class IncomeService {
             Instant.now()
         );
 
+        // Mapper to create an Income entity
         var incomeEntity = incomeMapper.toEntity(income);
         incomeEntity = incomeRepository.save(incomeEntity);
 
