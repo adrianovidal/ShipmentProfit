@@ -4,10 +4,13 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+
+import static java.math.BigDecimal.ZERO;
 
 @Getter
 @Setter
@@ -36,4 +39,17 @@ public class ShipmentEntity {
 
     @Column(name = "created_at")
     private Instant createdAt;
+
+    public BigDecimal getTotalIncomes() {
+        return this.getIncomeEntities()
+            .stream().map(IncomeEntity::getAmount)
+            .reduce(ZERO, BigDecimal::add);
+    }
+
+    public BigDecimal getTotalCosts() {
+        return this.getCostEntities().stream()
+            .map(CostEntity::getAmount)
+            .reduce(ZERO, BigDecimal::add);
+    }
+
 }

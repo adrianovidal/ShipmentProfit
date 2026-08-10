@@ -1,4 +1,4 @@
-package com.dachser.calculator.profit.application.mocks;
+package com.dachser.calculator.profit.infrastructure.mocks;
 
 import com.dachser.calculator.profit.infrastructure.entity.CostEntity;
 
@@ -6,11 +6,11 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.UUID;
 
-public class CostMock {
+public class CostEntityMock {
 
     public static CostEntity cost200(UUID shipmentId) {
         var cost = new CostEntity();
-        cost.setId(UUID.randomUUID());
+        cost.setId(shipmentId);
         cost.setAmount(new BigDecimal(200));
         cost.setCreatedAt(Instant.now());
         return cost;

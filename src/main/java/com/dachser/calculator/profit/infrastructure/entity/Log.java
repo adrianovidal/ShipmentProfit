@@ -24,5 +24,5 @@ public class Log {
 
     private String message;
 
-    private Instant created_at;
+    private Instant createdAt;
 }

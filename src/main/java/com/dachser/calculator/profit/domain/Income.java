@@ -6,6 +6,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.UUID;
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -13,6 +15,9 @@ import java.math.BigDecimal;
 @Setter
 public class Income {
 
-    private String shipmentId;
+    private UUID id;
+    private UUID shipmentId;
     private BigDecimal amount;
+    private String description;
+    private Instant createdAt;
 }
