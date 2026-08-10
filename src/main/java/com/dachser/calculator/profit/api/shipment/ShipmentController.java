@@ -113,12 +113,13 @@ public class ShipmentController {
     @PostMapping("/{id}/cost")
     public ResponseEntity<CostResponse> addCost(
         @PathVariable UUID id,
-        @RequestBody IncomeRequest request
+        @RequestBody CostRequest request
     ) {
         log.info("Creating a new cost: {}", request);
         var command = new AddCostCommand(
             id,
             request.amount(),
+            request.additionalCost(),
             request.description()
         );
 

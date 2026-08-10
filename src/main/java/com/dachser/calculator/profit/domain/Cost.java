@@ -18,6 +18,7 @@ public class Cost {
     private UUID id;
     private UUID shipmentId;
     private BigDecimal amount;
+    private BigDecimal additionalCost;
     private String description;
     private Instant createdAt;
 }

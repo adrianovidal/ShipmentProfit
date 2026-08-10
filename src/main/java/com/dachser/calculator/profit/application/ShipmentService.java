@@ -31,6 +31,7 @@ public class ShipmentService {
 
         var shipmentEntity = shipmentMapper.toEntity(shipment);
 
+        // Mapper to create a shipment entity
         shipmentEntity = shipmentRepository.save(shipmentEntity);
         return shipmentMapper.toDomain(shipmentEntity);
     }

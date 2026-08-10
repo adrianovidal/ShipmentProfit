@@ -30,10 +30,12 @@ public class CostService {
             UUID.randomUUID(),
             shipment.getId(),
             command.amount(),
+            command.additionalCost(),
             command.description(),
             Instant.now()
         );
 
+        // Mapper to create a Cost entity
         var costEntity = costMapper.toEntity(cost);
         costEntity = costsRepository.save(costEntity);
 

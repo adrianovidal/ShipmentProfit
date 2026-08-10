@@ -200,7 +200,7 @@ class ShipmentControllerTest {
         var cost = CostMock.build(shipmentId);
         var costResponse = CostResponseMock.build(shipmentId);
         var command = new AddCostCommand(
-            shipmentId, new BigDecimal(200), "Description test"
+            shipmentId, new BigDecimal(200), new BigDecimal(50), "Description test"
         );
 
         when(costService.create(command))
@@ -214,6 +214,7 @@ class ShipmentControllerTest {
                     .content("""
                             {
                                 "amount": 200,
+                                "additionalCost": 50,
                                 "description": "Description test"
                             }
                         """)

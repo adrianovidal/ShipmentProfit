@@ -4,7 +4,6 @@ import com.dachser.calculator.profit.domain.Income;
 import com.dachser.calculator.profit.infrastructure.entity.IncomeEntity;
 import org.springframework.stereotype.Component;
 
-import java.time.Instant;
 import java.util.UUID;
 
 @Component
@@ -16,7 +15,7 @@ public class IncomeMapper {
             income.getShipmentId(),
             income.getAmount(),
             income.getDescription(),
-            Instant.now()
+            income.getCreatedAt()
         );
     }
 
@@ -26,7 +25,7 @@ public class IncomeMapper {
             entity.getShipmentId(),
             entity.getAmount(),
             entity.getDescription(),
-            Instant.now()
+            entity.getCreatedAt()
         );
     }
 }

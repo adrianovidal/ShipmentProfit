@@ -27,7 +27,10 @@ public class CostEntity {
     @Column(nullable = false)
     private BigDecimal amount;
 
-    @Column(nullable = false)
+    @Column(name = "additional_cost")
+    private BigDecimal additionalCost;
+
+    @Column
     private String description;
 
     @Column(name = "created_at")

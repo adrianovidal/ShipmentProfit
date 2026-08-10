@@ -11,6 +11,7 @@ public class AddCostCommandMock {
         return new AddCostCommand(
             shipmentId,
             new BigDecimal(200),
+            new BigDecimal(50),
             "Description test"
         );
     }

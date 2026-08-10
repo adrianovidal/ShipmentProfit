@@ -4,7 +4,6 @@ import com.dachser.calculator.profit.domain.Cost;
 import com.dachser.calculator.profit.infrastructure.entity.CostEntity;
 import org.springframework.stereotype.Component;
 
-import java.time.Instant;
 import java.util.UUID;
 
 @Component
@@ -15,8 +14,9 @@ public class CostMapper {
             UUID.randomUUID(),
             cost.getShipmentId(),
             cost.getAmount(),
+            cost.getAdditionalCost(),
             cost.getDescription(),
-            Instant.now()
+            cost.getCreatedAt()
         );
     }
 
@@ -25,8 +25,9 @@ public class CostMapper {
             entity.getId(),
             entity.getShipmentId(),
             entity.getAmount(),
+            entity.getAdditionalCost(),
             entity.getDescription(),
-            Instant.now()
+            entity.getCreatedAt()
         );
     }
 }
