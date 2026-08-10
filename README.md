@@ -4,7 +4,7 @@ Develop a REST API for financial management of freight transportation,
 allowing the recording of revenue and operational costs per shipment, 
 and calculating the profit or loss of the operation.
 
-## 📋 Sobre o desafio
+## 📋 Regarding the challenge
 
 Brief description of the proposed challenge
 
@@ -13,16 +13,124 @@ Brief description of the proposed challenge
 > - **Profit/Loss Calculation:** Processing of the difference between revenue and total costs (`Profit/Loss = Income - Total Costs`).
 > - **Persistence and Display:** Storing the result in a database and making the consolidated data available for display.
 
-## 🚀 Tecnologias
+## 🛠️ Technologies
 
-- Java 17
-- Spring Boot
-- H2 Database
-- JUnit
-- Maven
+- **Language:** Java 17
+- **Framework:** Spring Boot 3.x (Spring Web, Spring Data JPA)
+- **Database:** H2 Database (In-Memory)
+- **API Documentation:** OpenAPI 3 / Swagger UI
+- **Dependency Manager:** Maven / Gradle
+- **Version Control**: Git
+- **Testing:** JUnit 5, Mockito
 
-## 🏗️ Architecture
+## 📋 Prerequisites
 
+Make sure the following tools are installed:
+
+```text
+Java 17+
+Maven 3.9+
+Git
+```
+
+Check the installed versions:
+
+```bash
+java -version
+mvn -version
+git --version
+```
+
+## 🚀 Running the Application
+
+Clone the repository:
+
+```bash
+git clone https://github.com/adrianovidal/ShipmentProfit.git
+cd ShipmentProfit
+```
+
+Run the application:
+
+```bash
+mvn spring-boot:run
+```
+
+Alternatively, build the application:
+
+```bash
+mvn clean package
+```
+
+Then run the generated JAR:
+
+```bash
+java -jar target/<application-name>.jar
+```
+
+The application will be available at:
+
+```text
+http://localhost:8080
+```
+
+## 🗄️ H2 Database
+
+The project uses the H2 in-memory database for local development and testing.
+
+The H2 Console is available at:
+
+```text
+http://localhost:8080/h2-console
+```
+
+Default configuration:
+
+```text
+JDBC URL: jdbc:h2:mem:profitdb
+User: sa
+Password:
+```
+
+> The actual configuration may vary depending on the `application.yml` or `application.properties` file.
+
+## 📚 Swagger / OpenAPI
+
+The API documentation is available through Swagger UI:
+
+```text
+http://localhost:8080/swagger-ui.html
+```
+
+Or, depending on the Springdoc configuration:
+
+```text
+http://localhost:8080/swagger-ui/index.html
+```
+
+The OpenAPI specification is available at:
+
+```text
+http://localhost:8080/v3/api-docs
+```
+
+## 🧪 Tests
+
+Run all tests:
+
+```bash
+mvn test
+```
+
+Run the complete build and verification:
+
+```bash
+mvn clean verify
+```
+
+The project should include automated tests covering the main business rules and application components.
+
+## 📁 Project Structure
 
 ```text
 src
@@ -33,3 +141,17 @@ src
 │   ├── infrastructure
 └── test 
 ```
+## 📦 Main Dependencies
+
+The project uses the following main dependencies:
+
+* Spring Boot
+* Spring Web
+* Spring Data JPA
+* H2 Database
+* Springdoc OpenAPI
+* Lombok
+* JUnit 5
+* Mockito
+
+Dependency versions should preferably be managed through **Spring Boot dependency management**.
