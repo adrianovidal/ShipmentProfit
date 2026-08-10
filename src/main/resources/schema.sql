@@ -23,6 +23,7 @@ CREATE TABLE cost (
     id UUID PRIMARY KEY,
     shipment_id UUID NOT NULL,
     amount DECIMAL(19,2) NOT NULL,
+    additional_cost DECIMAL(19,2),
     description VARCHAR(255),
     created_at TIMESTAMP NOT NULL,
 

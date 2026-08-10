@@ -15,6 +15,7 @@ public class CostMapper {
             UUID.randomUUID(),
             cost.getShipmentId(),
             cost.getAmount(),
+            cost.getAdditionalCost(),
             cost.getDescription(),
             Instant.now()
         );
@@ -25,6 +26,7 @@ public class CostMapper {
             entity.getId(),
             entity.getShipmentId(),
             entity.getAmount(),
+            entity.getAdditionalCost(),
             entity.getDescription(),
             Instant.now()
         );

@@ -13,6 +13,7 @@ public class CostMock {
         cost.setId(uuid);
         cost.setShipmentId(uuid);
         cost.setAmount(new BigDecimal(200));
+        cost.setAdditionalCost(new BigDecimal(50));
         cost.setDescription("Description test");
         cost.setCreatedAt(Instant.now());
         return cost;

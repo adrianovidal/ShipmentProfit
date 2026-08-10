@@ -30,6 +30,7 @@ public class CostService {
             UUID.randomUUID(),
             shipment.getId(),
             command.amount(),
+            command.additionalCost(),
             command.description(),
             Instant.now()
         );

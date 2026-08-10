@@ -6,6 +6,7 @@ import java.util.UUID;
 public record AddCostCommand(
     UUID shipmentId,
     BigDecimal amount,
+    BigDecimal additionalCost,
     String description
 ) {
 }

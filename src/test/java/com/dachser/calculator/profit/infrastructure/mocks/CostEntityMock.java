@@ -13,6 +13,7 @@ public class CostEntityMock {
         cost.setId(shipmentId);
         cost.setShipmentId(shipmentId);
         cost.setAmount(new BigDecimal(200));
+        cost.setAdditionalCost(new BigDecimal(50));
         cost.setCreatedAt(Instant.now());
         return cost;
     }

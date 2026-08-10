@@ -35,6 +35,7 @@ class CostMapperTest {
             .hasNoNullFieldsOrProperties()
             .hasFieldOrPropertyWithValue("shipmentId", uuid)
             .hasFieldOrPropertyWithValue("amount", new BigDecimal(200))
+            .hasFieldOrPropertyWithValue("additionalCost", new BigDecimal(50))
             .hasFieldOrPropertyWithValue("description", "Description test");
     }
 
@@ -47,6 +48,7 @@ class CostMapperTest {
         assertThat(response)
             .hasFieldOrPropertyWithValue("shipmentId", uuid)
             .hasFieldOrPropertyWithValue("amount", new BigDecimal(200))
+            .hasFieldOrPropertyWithValue("additionalCost", new BigDecimal(50))
             .hasFieldOrPropertyWithValue("description", null);
     }
 }
