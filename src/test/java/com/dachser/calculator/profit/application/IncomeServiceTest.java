@@ -1,6 +1,7 @@
 package com.dachser.calculator.profit.application;
 
 import com.dachser.calculator.profit.application.mocks.AddIncomeCommandMock;
+import com.dachser.calculator.profit.application.mocks.IncomeMock;
 import com.dachser.calculator.profit.domain.Income;
 import com.dachser.calculator.profit.infrastructure.entity.IncomeEntity;
 import com.dachser.calculator.profit.infrastructure.mapper.IncomeMapper;
@@ -18,7 +19,6 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.math.BigDecimal;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -62,8 +62,10 @@ class IncomeServiceTest {
             .thenReturn(incomeEntity);
         when(incomeRepository.save(same(incomeEntity)))
             .thenReturn(incomeEntity);
+        when(incomeMapper.toDomain(same(incomeEntity)))
+            .thenReturn(IncomeMock.build(shipmentId));
 
-        incomeService.create(AddIncomeCommandMock.build(shipmentId));
+        var response = incomeService.create(AddIncomeCommandMock.build(shipmentId));
 
         verify(shipmentService).findById(shipmentId);
         verify(incomeMapper).toEntity(captor.capture());
@@ -71,8 +73,8 @@ class IncomeServiceTest {
 
         assertThat(captor.getValue())
             .hasNoNullFieldsOrProperties()
-            .hasFieldOrPropertyWithValue("shipmentId", shipmentId)
-            .hasFieldOrPropertyWithValue("amount", new BigDecimal(1000))
-            .hasFieldOrPropertyWithValue("description", "Description test");
+            .hasFieldOrPropertyWithValue("shipmentId", response.getShipmentId())
+            .hasFieldOrPropertyWithValue("amount", response.getAmount())
+            .hasFieldOrPropertyWithValue("description", response.getDescription());
     }
 }

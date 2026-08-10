@@ -1,8 +1,7 @@
 package com.dachser.calculator.profit.infrastructure.entity;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -12,14 +11,20 @@ import java.util.UUID;
 
 import static java.math.BigDecimal.ZERO;
 
+@AllArgsConstructor
+@NoArgsConstructor
 @Getter
 @Setter
+@Builder
 @Entity
 @Table(name = "shipment")
 public class ShipmentEntity {
 
     @Id
     private UUID id;
+
+    @Column
+    private String description;
 
     @OneToMany(
         cascade = CascadeType.ALL,
