@@ -27,6 +27,9 @@ public class CostEntity {
     @Column(nullable = false)
     private BigDecimal amount;
 
+    @Column(nullable = false)
+    private String description;
+
     @Column(name = "created_at")
     private Instant createdAt;
 }

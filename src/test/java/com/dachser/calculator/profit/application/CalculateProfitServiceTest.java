@@ -1,12 +1,11 @@
 package com.dachser.calculator.profit.application;
 
 import com.dachser.calculator.profit.application.exception.ProfitCalculationNotFoundException;
-import com.dachser.calculator.profit.application.exception.ShipmentNotFoundException;
+import com.dachser.calculator.profit.domain.profit.ProfitCalculator;
 import com.dachser.calculator.profit.infrastructure.mocks.ProfitCalculationEntityMock;
 import com.dachser.calculator.profit.infrastructure.mocks.ShipmentEntityMock;
-import com.dachser.calculator.profit.domain.profit.ProfitCalculator;
 import com.dachser.calculator.profit.infrastructure.persistence.ProfitCalculationRepository;
-import com.dachser.calculator.profit.infrastructure.persistence.ShipmentRepository;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.parallel.Execution;
@@ -28,7 +27,7 @@ import static org.mockito.Mockito.*;
 class CalculateProfitServiceTest {
 
     @Mock
-    ShipmentRepository shipmentRepository;
+    ShipmentService shipmentService;
     @Mock
     ProfitCalculator profitCalculator;
     @Mock
@@ -37,36 +36,28 @@ class CalculateProfitServiceTest {
     @InjectMocks
     CalculateProfitService calculateProfitService;
 
-    UUID shipmentId = UUID.fromString("407acb17-e9aa-4015-93cf-b6d139d38196");
+    UUID shipmentId;
 
-    @Test
-    void shouldThrowException() {
-        when(shipmentRepository.findById(same(shipmentId)))
-            .thenReturn(Optional.empty());
-
-        assertThatThrownBy(() -> calculateProfitService.calc(shipmentId))
-            .isInstanceOf(ShipmentNotFoundException.class);
-
-        verify(shipmentRepository).findById(same(shipmentId));
-        verify(profitCalculator, never()).calculate(any());
-        verify(profitCalculationRepository, never()).save(any());
+    @BeforeEach
+    void setup() {
+        shipmentId = UUID.fromString("407acb17-e9aa-4015-93cf-b6d139d38196");
     }
 
     @Test
     void shouldFindAllIncomesAndCostsFromTheDataBase() {
-        var shipmentEntity = Optional.of(ShipmentEntityMock.build(shipmentId));
+        var shipmentEntity = ShipmentEntityMock.build(shipmentId);
         var profitCalculation = ProfitCalculationEntityMock.build();
-        when(shipmentRepository.findById(same(shipmentId)))
+        when(shipmentService.findById(same(shipmentId)))
             .thenReturn(shipmentEntity);
-        when(profitCalculator.calculate(same(shipmentEntity.get())))
+        when(profitCalculator.calculate(same(shipmentEntity)))
             .thenReturn(profitCalculation);
         when(profitCalculationRepository.save(same(profitCalculation)))
             .thenReturn(profitCalculation);
 
         calculateProfitService.calc(shipmentId);
 
-        verify(shipmentRepository).findById(same(shipmentId));
-        verify(profitCalculator).calculate(same(shipmentEntity.get()));
+        verify(shipmentService).findById(same(shipmentId));
+        verify(profitCalculator).calculate(same(shipmentEntity));
         verify(profitCalculationRepository).save(any());
     }
 

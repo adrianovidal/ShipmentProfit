@@ -1,11 +1,15 @@
 package com.dachser.calculator.profit.api.shipment;
 
+import com.dachser.calculator.profit.api.shipment.dto.CostResponse;
 import com.dachser.calculator.profit.api.shipment.dto.IncomeRequest;
 import com.dachser.calculator.profit.api.shipment.dto.IncomeResponse;
 import com.dachser.calculator.profit.api.shipment.dto.ProfitResponse;
 import com.dachser.calculator.profit.application.CalculateProfitService;
+import com.dachser.calculator.profit.application.CostService;
 import com.dachser.calculator.profit.application.IncomeService;
+import com.dachser.calculator.profit.application.command.AddCostCommand;
 import com.dachser.calculator.profit.application.command.AddIncomeCommand;
+import com.dachser.calculator.profit.application.mapper.CostResponseMapper;
 import com.dachser.calculator.profit.application.mapper.IncomeResponseMapper;
 import com.dachser.calculator.profit.application.mapper.ProfitResponseMapper;
 import io.swagger.v3.oas.annotations.Operation;
@@ -24,8 +28,10 @@ public class ShipmentController {
 
     private final CalculateProfitService calculateProfitService;
     private final IncomeService incomeService;
+    private final CostService costService;
     private final ProfitResponseMapper profitResponseMapper;
     private final IncomeResponseMapper incomeResponseMapper;
+    private final CostResponseMapper costResponseMapper;
 
     @Operation(
         summary = "Calculate shipment profit",
@@ -57,13 +63,13 @@ public class ShipmentController {
         );
     }
 
-    @PostMapping("/{id}/incomes")
+    @PostMapping("/{id}/income")
     public ResponseEntity<IncomeResponse> addIncome(
         @PathVariable UUID id,
         @RequestBody IncomeRequest request
     ) {
         log.info("Creating a new income: {}", request);
-        AddIncomeCommand command = new AddIncomeCommand(
+        var command = new AddIncomeCommand(
             id,
             request.amount(),
             request.description()
@@ -72,6 +78,24 @@ public class ShipmentController {
         var income = incomeService.create(command);
         return ResponseEntity.ok(
             incomeResponseMapper.toResponse(income)
+        );
+    }
+
+    @PostMapping("/{id}/cost")
+    public ResponseEntity<CostResponse> addCost(
+        @PathVariable UUID id,
+        @RequestBody IncomeRequest request
+    ) {
+        log.info("Creating a new cost: {}", request);
+        var command = new AddCostCommand(
+            id,
+            request.amount(),
+            request.description()
+        );
+
+        var cost = costService.create(command);
+        return ResponseEntity.ok(
+            costResponseMapper.toResponse(cost)
         );
     }
 }

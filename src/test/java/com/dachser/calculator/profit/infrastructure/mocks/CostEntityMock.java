@@ -11,6 +11,7 @@ public class CostEntityMock {
     public static CostEntity cost200(UUID shipmentId) {
         var cost = new CostEntity();
         cost.setId(shipmentId);
+        cost.setShipmentId(shipmentId);
         cost.setAmount(new BigDecimal(200));
         cost.setCreatedAt(Instant.now());
         return cost;

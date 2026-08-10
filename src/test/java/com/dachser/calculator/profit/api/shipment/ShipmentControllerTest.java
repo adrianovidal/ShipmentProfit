@@ -1,14 +1,19 @@
 package com.dachser.calculator.profit.api.shipment;
 
+import com.dachser.calculator.profit.api.mocks.CostResponseMock;
 import com.dachser.calculator.profit.api.mocks.IncomeResponseMock;
 import com.dachser.calculator.profit.api.mocks.ProfitResponseMock;
 import com.dachser.calculator.profit.application.CalculateProfitService;
+import com.dachser.calculator.profit.application.CostService;
 import com.dachser.calculator.profit.application.IncomeService;
+import com.dachser.calculator.profit.application.command.AddCostCommand;
 import com.dachser.calculator.profit.application.command.AddIncomeCommand;
 import com.dachser.calculator.profit.application.exception.ProfitCalculationNotFoundException;
 import com.dachser.calculator.profit.application.exception.ShipmentNotFoundException;
+import com.dachser.calculator.profit.application.mapper.CostResponseMapper;
 import com.dachser.calculator.profit.application.mapper.IncomeResponseMapper;
 import com.dachser.calculator.profit.application.mapper.ProfitResponseMapper;
+import com.dachser.calculator.profit.application.mocks.CostMock;
 import com.dachser.calculator.profit.application.mocks.IncomeMock;
 import com.dachser.calculator.profit.infrastructure.mocks.ProfitCalculationEntityMock;
 import org.junit.jupiter.api.Test;
@@ -38,9 +43,13 @@ class ShipmentControllerTest {
     @MockBean
     IncomeService incomeService;
     @MockBean
+    CostService costService;
+    @MockBean
     ProfitResponseMapper profitResponseMapper;
     @MockBean
     IncomeResponseMapper incomeResponseMapper;
+    @MockBean
+    CostResponseMapper costResponseMapper;
 
     @Test
     void shouldHandleBadRequestExceptionForInvalidId() throws Exception {
@@ -131,19 +140,51 @@ class ShipmentControllerTest {
             .thenReturn(incomeResponse);
 
         mockMvc.perform(
-                post("/shipments/" + shipmentId + "/incomes")
+                post("/shipments/" + shipmentId + "/income")
                     .contentType(MediaType.APPLICATION_JSON)
                     .content("""
-                        {
-                            "amount": 1000,
-                            "description": "Description test"
-                        }
-                    """)
+                            {
+                                "amount": 1000,
+                                "description": "Description test"
+                            }
+                        """)
             )
             .andExpect(status().isOk())
             .andExpect(jsonPath("$.id").isNotEmpty())
             .andExpect(jsonPath("$.shipmentId").value(shipmentId.toString()))
             .andExpect(jsonPath("$.amount").value(1000))
+            .andExpect(jsonPath("$.description").value("Description test"))
+            .andExpect(jsonPath("$.createdAt").isNotEmpty());
+    }
+
+    @Test
+    void shouldCreateNewCost() throws Exception {
+        UUID shipmentId = UUID.randomUUID();
+        var cost = CostMock.build(shipmentId);
+        var costResponse = CostResponseMock.build(shipmentId);
+        var command = new AddCostCommand(
+            shipmentId, new BigDecimal(200), "Description test"
+        );
+
+        when(costService.create(command))
+            .thenReturn(cost);
+        when(costResponseMapper.toResponse(cost))
+            .thenReturn(costResponse);
+
+        mockMvc.perform(
+                post("/shipments/" + shipmentId + "/cost")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content("""
+                            {
+                                "amount": 200,
+                                "description": "Description test"
+                            }
+                        """)
+            )
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.id").isNotEmpty())
+            .andExpect(jsonPath("$.shipmentId").value(shipmentId.toString()))
+            .andExpect(jsonPath("$.amount").value(200))
             .andExpect(jsonPath("$.description").value("Description test"))
             .andExpect(jsonPath("$.createdAt").isNotEmpty());
     }
