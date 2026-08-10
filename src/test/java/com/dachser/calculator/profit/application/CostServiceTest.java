@@ -1,6 +1,7 @@
 package com.dachser.calculator.profit.application;
 
 import com.dachser.calculator.profit.application.mocks.AddCostCommandMock;
+import com.dachser.calculator.profit.application.mocks.CostMock;
 import com.dachser.calculator.profit.domain.Cost;
 import com.dachser.calculator.profit.infrastructure.mapper.CostMapper;
 import com.dachser.calculator.profit.infrastructure.mocks.CostEntityMock;
@@ -16,7 +17,6 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.math.BigDecimal;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -57,8 +57,10 @@ class CostServiceTest {
             .thenReturn(costEntity);
         when(costsRepository.save(same(costEntity)))
             .thenReturn(costEntity);
+        when(costMapper.toDomain(same(costEntity)))
+            .thenReturn(CostMock.build(shipmentId));
 
-        costService.create(AddCostCommandMock.build(shipmentId));
+        var response = costService.create(AddCostCommandMock.build(shipmentId));
 
         verify(shipmentService).findById(shipmentId);
         verify(costsRepository).save(costEntity);
@@ -68,8 +70,8 @@ class CostServiceTest {
 
         assertThat(captor.getValue())
             .hasNoNullFieldsOrProperties()
-            .hasFieldOrPropertyWithValue("shipmentId", shipmentId)
-            .hasFieldOrPropertyWithValue("amount", new BigDecimal(200))
-            .hasFieldOrPropertyWithValue("description", "Description test");
+            .hasFieldOrPropertyWithValue("shipmentId", response.getShipmentId())
+            .hasFieldOrPropertyWithValue("amount", response.getAmount())
+            .hasFieldOrPropertyWithValue("description", response.getDescription());
     }
 }

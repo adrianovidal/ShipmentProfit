@@ -3,19 +3,21 @@ package com.dachser.calculator.profit.api.shipment;
 import com.dachser.calculator.profit.api.mocks.CostResponseMock;
 import com.dachser.calculator.profit.api.mocks.IncomeResponseMock;
 import com.dachser.calculator.profit.api.mocks.ProfitResponseMock;
-import com.dachser.calculator.profit.application.CalculateProfitService;
-import com.dachser.calculator.profit.application.CostService;
-import com.dachser.calculator.profit.application.ErrorLogService;
-import com.dachser.calculator.profit.application.IncomeService;
+import com.dachser.calculator.profit.api.mocks.ShipmentResponseMock;
+import com.dachser.calculator.profit.application.*;
 import com.dachser.calculator.profit.application.command.AddCostCommand;
 import com.dachser.calculator.profit.application.command.AddIncomeCommand;
+import com.dachser.calculator.profit.application.command.AddShipmentCommand;
 import com.dachser.calculator.profit.application.exception.ProfitCalculationNotFoundException;
 import com.dachser.calculator.profit.application.exception.ShipmentNotFoundException;
 import com.dachser.calculator.profit.application.mapper.CostResponseMapper;
 import com.dachser.calculator.profit.application.mapper.IncomeResponseMapper;
 import com.dachser.calculator.profit.application.mapper.ProfitResponseMapper;
+import com.dachser.calculator.profit.application.mapper.ShipmentResponseMapper;
 import com.dachser.calculator.profit.application.mocks.CostMock;
 import com.dachser.calculator.profit.application.mocks.IncomeMock;
+import com.dachser.calculator.profit.application.mocks.ShipmentMock;
+import com.dachser.calculator.profit.domain.Shipment;
 import com.dachser.calculator.profit.infrastructure.mocks.ProfitCalculationEntityMock;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -40,11 +42,15 @@ class ShipmentControllerTest {
     MockMvc mockMvc;
 
     @MockBean
+    ShipmentService shipmentService;
+    @MockBean
     CalculateProfitService calculateProfitService;
     @MockBean
     IncomeService incomeService;
     @MockBean
     CostService costService;
+    @MockBean
+    ShipmentResponseMapper shipmentResponseMapper;
     @MockBean
     ProfitResponseMapper profitResponseMapper;
     @MockBean
@@ -75,6 +81,33 @@ class ShipmentControllerTest {
             .andExpect(status().isNotFound())
             .andExpect(jsonPath("$.errorDetail.detail")
                 .value("Shipment not found."));
+    }
+
+    @Test
+    void shouldCreateNewShipment() throws Exception {
+        var command = new AddShipmentCommand(
+            "Shipment description"
+        );
+
+        var uuid = UUID.randomUUID();
+        Shipment shipment = ShipmentMock.build(uuid);
+        when(shipmentService.save(command))
+            .thenReturn(shipment);
+        when(shipmentResponseMapper.toResponse(shipment))
+            .thenReturn(ShipmentResponseMock.build(uuid));
+
+        mockMvc.perform(
+                post("/shipments")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content("""
+                            {
+                                "description": "Shipment description"
+                            }
+                        """))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.id").isNotEmpty())
+            .andExpect(jsonPath("$.description").value("Shipment description"))
+            .andExpect(jsonPath("$.createdAt").isNotEmpty());
     }
 
     @Test

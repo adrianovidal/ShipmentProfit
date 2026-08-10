@@ -1,5 +1,6 @@
 CREATE TABLE shipment (
     id UUID PRIMARY KEY,
+    description VARCHAR(255),
     created_at TIMESTAMP NOT NULL
 );
 
