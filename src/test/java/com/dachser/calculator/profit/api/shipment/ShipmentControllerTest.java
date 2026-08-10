@@ -5,6 +5,7 @@ import com.dachser.calculator.profit.api.mocks.IncomeResponseMock;
 import com.dachser.calculator.profit.api.mocks.ProfitResponseMock;
 import com.dachser.calculator.profit.application.CalculateProfitService;
 import com.dachser.calculator.profit.application.CostService;
+import com.dachser.calculator.profit.application.ErrorLogService;
 import com.dachser.calculator.profit.application.IncomeService;
 import com.dachser.calculator.profit.application.command.AddCostCommand;
 import com.dachser.calculator.profit.application.command.AddIncomeCommand;
@@ -51,6 +52,9 @@ class ShipmentControllerTest {
     @MockBean
     CostResponseMapper costResponseMapper;
 
+    @MockBean
+    private ErrorLogService errorLogService;
+
     @Test
     void shouldHandleBadRequestExceptionForInvalidId() throws Exception {
         String shipmentId = "123";
@@ -58,7 +62,7 @@ class ShipmentControllerTest {
         mockMvc.perform(post("/shipments/" + shipmentId + "/calculate-profit"))
             .andExpect(status().isBadRequest())
             .andExpect(jsonPath("$.errorDetail.detail")
-                .value("Invalid UUID string: 123"));
+                .value("Failed to convert value of type 'java.lang.String' to required type 'java.util.UUID'; Invalid UUID string: 123"));
     }
 
     @Test

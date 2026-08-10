@@ -12,7 +12,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.parallel.Execution;
 import org.junit.jupiter.api.parallel.ExecutionMode;
 import org.mockito.ArgumentCaptor;
-import org.mockito.Captor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -40,9 +39,6 @@ class CostServiceTest {
     @InjectMocks
     CostService costService;
 
-    @Captor
-    private ArgumentCaptor<Cost> captor;
-
     UUID shipmentId;
 
     @BeforeEach
@@ -65,8 +61,10 @@ class CostServiceTest {
         costService.create(AddCostCommandMock.build(shipmentId));
 
         verify(shipmentService).findById(shipmentId);
-        verify(costMapper).toEntity(captor.capture());
         verify(costsRepository).save(costEntity);
+
+        ArgumentCaptor<Cost> captor = ArgumentCaptor.forClass(Cost.class);
+        verify(costMapper).toEntity(captor.capture());
 
         assertThat(captor.getValue())
             .hasNoNullFieldsOrProperties()
