@@ -20,6 +20,7 @@ public class CalculateProfitService {
     private final ProfitCalculationRepository profitCalculationRepository;
 
     public ProfitCalculationEntity calc(UUID shipmentId) {
+        // Find the shipment or throw a notFoundException
         var shipment = shipmentRepository.findById(shipmentId)
             .orElseThrow(() -> new ShipmentNotFoundException(shipmentId, "Shipment not found."));
 

@@ -1,6 +1,6 @@
 package com.dachser.calculator.profit.application.profit;
 
-import com.dachser.calculator.profit.application.mocks.ShipmentMock;
+import com.dachser.calculator.profit.infrastructure.mocks.ShipmentEntityMock;
 import com.dachser.calculator.profit.domain.profit.ProfitCalculator;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -14,10 +14,10 @@ import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 
-import static com.dachser.calculator.profit.application.mocks.CostMock.cost1100;
-import static com.dachser.calculator.profit.application.mocks.CostMock.cost200;
-import static com.dachser.calculator.profit.application.mocks.IncomeMock.income1000;
-import static com.dachser.calculator.profit.application.mocks.IncomeMock.income800;
+import static com.dachser.calculator.profit.infrastructure.mocks.CostEntityMock.cost1100;
+import static com.dachser.calculator.profit.infrastructure.mocks.CostEntityMock.cost200;
+import static com.dachser.calculator.profit.infrastructure.mocks.IncomeEntityMock.income1000;
+import static com.dachser.calculator.profit.infrastructure.mocks.IncomeEntityMock.income800;
 import static com.dachser.calculator.profit.infrastructure.entity.IncomeType.LOSS;
 import static com.dachser.calculator.profit.infrastructure.entity.IncomeType.PROFIT;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -32,7 +32,7 @@ class ProfitCalculatorTest {
     @Test
     void shouldCalculateProfit() {
         UUID uuid = UUID.randomUUID();
-        var shipmentEntity = ShipmentMock.build(uuid);
+        var shipmentEntity = ShipmentEntityMock.build(uuid);
 
         var profitCalculationEntity = profitCalculator.calculate(shipmentEntity);
 
@@ -47,7 +47,7 @@ class ProfitCalculatorTest {
     @Test
     void shouldCalculateLoss() {
         UUID uuid = UUID.randomUUID();
-        var shipmentEntity = ShipmentMock.build(uuid);
+        var shipmentEntity = ShipmentEntityMock.build(uuid);
         shipmentEntity.setCostEntities(List.of(cost1100(uuid)));
 
         var profitCalculationEntity = profitCalculator.calculate(shipmentEntity);
@@ -63,7 +63,7 @@ class ProfitCalculatorTest {
     @Test
     void shouldCalculateMultiplyItems() {
         UUID uuid = UUID.randomUUID();
-        var shipmentEntity = ShipmentMock.build(uuid);
+        var shipmentEntity = ShipmentEntityMock.build(uuid);
         var incomes = List.of(income800(uuid), income1000(uuid));
         shipmentEntity.setIncomeEntities(incomes);
         var costs = List.of(cost1100(uuid), cost200(uuid));
@@ -82,7 +82,7 @@ class ProfitCalculatorTest {
     @Test
     void shouldCalculateLossWithoutIncome() {
         UUID uuid = UUID.randomUUID();
-        var shipmentEntity = ShipmentMock.build(uuid);
+        var shipmentEntity = ShipmentEntityMock.build(uuid);
         shipmentEntity.setIncomeEntities(Collections.emptyList());
 
         var profitCalculationEntity = profitCalculator.calculate(shipmentEntity);
@@ -98,7 +98,7 @@ class ProfitCalculatorTest {
     @Test
     void shouldCalculateProfitWithoutCosts() {
         UUID uuid = UUID.randomUUID();
-        var shipmentEntity = ShipmentMock.build(uuid);
+        var shipmentEntity = ShipmentEntityMock.build(uuid);
         shipmentEntity.setCostEntities(Collections.emptyList());
 
         var profitCalculationEntity = profitCalculator.calculate(shipmentEntity);

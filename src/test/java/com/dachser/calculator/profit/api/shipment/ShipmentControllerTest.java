@@ -1,17 +1,24 @@
 package com.dachser.calculator.profit.api.shipment;
 
+import com.dachser.calculator.profit.api.mocks.IncomeResponseMock;
 import com.dachser.calculator.profit.api.mocks.ProfitResponseMock;
 import com.dachser.calculator.profit.application.CalculateProfitService;
+import com.dachser.calculator.profit.application.IncomeService;
+import com.dachser.calculator.profit.application.command.AddIncomeCommand;
 import com.dachser.calculator.profit.application.exception.ProfitCalculationNotFoundException;
 import com.dachser.calculator.profit.application.exception.ShipmentNotFoundException;
+import com.dachser.calculator.profit.application.mapper.IncomeResponseMapper;
 import com.dachser.calculator.profit.application.mapper.ProfitResponseMapper;
-import com.dachser.calculator.profit.application.mocks.ProfitCalculationMock;
+import com.dachser.calculator.profit.application.mocks.IncomeMock;
+import com.dachser.calculator.profit.infrastructure.mocks.ProfitCalculationEntityMock;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.math.BigDecimal;
 import java.util.UUID;
 
 import static org.mockito.Mockito.when;
@@ -29,7 +36,11 @@ class ShipmentControllerTest {
     @MockBean
     CalculateProfitService calculateProfitService;
     @MockBean
-    ProfitResponseMapper mapper;
+    IncomeService incomeService;
+    @MockBean
+    ProfitResponseMapper profitResponseMapper;
+    @MockBean
+    IncomeResponseMapper incomeResponseMapper;
 
     @Test
     void shouldHandleBadRequestExceptionForInvalidId() throws Exception {
@@ -56,11 +67,11 @@ class ShipmentControllerTest {
     @Test
     void shouldCalculateProfit() throws Exception {
         UUID shipmentId = UUID.randomUUID();
-        var entity = ProfitCalculationMock.build();
+        var entity = ProfitCalculationEntityMock.build();
         var profitResponse = ProfitResponseMock.build(shipmentId);
         when(calculateProfitService.calc(shipmentId))
             .thenReturn(entity);
-        when(mapper.toResponse(entity))
+        when(profitResponseMapper.toResponse(entity))
             .thenReturn(profitResponse);
 
         mockMvc.perform(post("/shipments/" + shipmentId + "/calculate-profit"))
@@ -88,11 +99,11 @@ class ShipmentControllerTest {
     @Test
     void shouldReturnTheCalculatedProfit() throws Exception {
         UUID shipmentId = UUID.randomUUID();
-        var entity = ProfitCalculationMock.build();
+        var entity = ProfitCalculationEntityMock.build();
         var profitResponse = ProfitResponseMock.build(shipmentId);
         when(calculateProfitService.findProfit(shipmentId))
             .thenReturn(entity);
-        when(mapper.toResponse(entity))
+        when(profitResponseMapper.toResponse(entity))
             .thenReturn(profitResponse);
 
         mockMvc.perform(get("/shipments/" + shipmentId + "/profit"))
@@ -103,6 +114,38 @@ class ShipmentControllerTest {
             .andExpect(jsonPath("$.summary.profit").value(800))
             .andExpect(jsonPath("$.summary.status").value("PROFIT"))
             .andExpect(jsonPath("$.summary.calculateAt").isNotEmpty());
+    }
+
+    @Test
+    void shouldCreateNewIncome() throws Exception {
+        UUID shipmentId = UUID.randomUUID();
+        var income = IncomeMock.build(shipmentId);
+        var incomeResponse = IncomeResponseMock.build(shipmentId);
+        var command = new AddIncomeCommand(
+            shipmentId, new BigDecimal(1000), "Description test"
+        );
+
+        when(incomeService.create(command))
+            .thenReturn(income);
+        when(incomeResponseMapper.toResponse(income))
+            .thenReturn(incomeResponse);
+
+        mockMvc.perform(
+                post("/shipments/" + shipmentId + "/incomes")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content("""
+                        {
+                            "amount": 1000,
+                            "description": "Description test"
+                        }
+                    """)
+            )
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.id").isNotEmpty())
+            .andExpect(jsonPath("$.shipmentId").value(shipmentId.toString()))
+            .andExpect(jsonPath("$.amount").value(1000))
+            .andExpect(jsonPath("$.description").value("Description test"))
+            .andExpect(jsonPath("$.createdAt").isNotEmpty());
     }
 
 }

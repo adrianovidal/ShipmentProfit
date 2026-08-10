@@ -1,4 +1,4 @@
-package com.dachser.calculator.profit.application.mocks;
+package com.dachser.calculator.profit.infrastructure.mocks;
 
 import com.dachser.calculator.profit.infrastructure.entity.IncomeType;
 import com.dachser.calculator.profit.infrastructure.entity.ProfitCalculationEntity;
@@ -7,7 +7,7 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.UUID;
 
-public class ProfitCalculationMock {
+public class ProfitCalculationEntityMock {
 
     public static ProfitCalculationEntity build() {
         var profitCalculation = new ProfitCalculationEntity();

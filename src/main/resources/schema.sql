@@ -7,6 +7,7 @@ CREATE TABLE income (
     id UUID PRIMARY KEY,
     shipment_id UUID NOT NULL,
     amount DECIMAL(19,2) NOT NULL,
+    description VARCHAR(255),
     created_at TIMESTAMP NOT NULL,
 
     CONSTRAINT fk_income_shipment
@@ -21,6 +22,7 @@ CREATE TABLE cost (
     id UUID PRIMARY KEY,
     shipment_id UUID NOT NULL,
     amount DECIMAL(19,2) NOT NULL,
+    description VARCHAR(255),
     created_at TIMESTAMP NOT NULL,
 
     CONSTRAINT fk_cost_shipment

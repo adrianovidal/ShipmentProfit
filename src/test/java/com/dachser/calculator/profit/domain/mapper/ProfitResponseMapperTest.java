@@ -1,7 +1,8 @@
 package com.dachser.calculator.profit.domain.mapper;
 
 import com.dachser.calculator.profit.application.mapper.ProfitResponseMapper;
-import com.dachser.calculator.profit.application.mocks.ProfitCalculationMock;
+import com.dachser.calculator.profit.infrastructure.mocks.ProfitCalculationEntityMock;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.parallel.Execution;
@@ -17,11 +18,16 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Execution(ExecutionMode.CONCURRENT)
 class ProfitResponseMapperTest {
 
-    private final ProfitResponseMapper mapper = new ProfitResponseMapper();
+    ProfitResponseMapper mapper;
+
+    @BeforeEach
+    void setup() {
+        mapper = new ProfitResponseMapper();
+    }
 
     @Test
     void shouldConverter() {
-        var profitCalculationEntity = ProfitCalculationMock.build();
+        var profitCalculationEntity = ProfitCalculationEntityMock.build();
         var response = mapper.toResponse(profitCalculationEntity);
 
         assertThat(response)

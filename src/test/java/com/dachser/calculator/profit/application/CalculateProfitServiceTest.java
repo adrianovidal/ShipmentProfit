@@ -2,8 +2,8 @@ package com.dachser.calculator.profit.application;
 
 import com.dachser.calculator.profit.application.exception.ProfitCalculationNotFoundException;
 import com.dachser.calculator.profit.application.exception.ShipmentNotFoundException;
-import com.dachser.calculator.profit.application.mocks.ProfitCalculationMock;
-import com.dachser.calculator.profit.application.mocks.ShipmentMock;
+import com.dachser.calculator.profit.infrastructure.mocks.ProfitCalculationEntityMock;
+import com.dachser.calculator.profit.infrastructure.mocks.ShipmentEntityMock;
 import com.dachser.calculator.profit.domain.profit.ProfitCalculator;
 import com.dachser.calculator.profit.infrastructure.persistence.ProfitCalculationRepository;
 import com.dachser.calculator.profit.infrastructure.persistence.ShipmentRepository;
@@ -54,8 +54,8 @@ class CalculateProfitServiceTest {
 
     @Test
     void shouldFindAllIncomesAndCostsFromTheDataBase() {
-        var shipmentEntity = Optional.of(ShipmentMock.build(shipmentId));
-        var profitCalculation = ProfitCalculationMock.build();
+        var shipmentEntity = Optional.of(ShipmentEntityMock.build(shipmentId));
+        var profitCalculation = ProfitCalculationEntityMock.build();
         when(shipmentRepository.findById(same(shipmentId)))
             .thenReturn(shipmentEntity);
         when(profitCalculator.calculate(same(shipmentEntity.get())))
@@ -72,7 +72,7 @@ class CalculateProfitServiceTest {
 
     @Test
     void shouldFindProfitCalculation() {
-        var profitCalculation = ProfitCalculationMock.build();
+        var profitCalculation = ProfitCalculationEntityMock.build();
         when(profitCalculationRepository.findById(same(shipmentId)))
             .thenReturn(Optional.of(profitCalculation));
 
