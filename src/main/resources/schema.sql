@@ -47,9 +47,11 @@ CREATE INDEX idx_profit_shipment
 
 CREATE TABLE logs (
     id UUID PRIMARY KEY,
-    level VARCHAR(10) NOT NULL,
-    operation VARCHAR(100) NOT NULL,
-    message VARCHAR(500),
+    exception VARCHAR(255) NOT NULL,
+    method VARCHAR(20) NOT NULL,
+    message VARCHAR(1000) NOT NULL,
+    uri VARCHAR(500) NOT NULL,
+    stack_trace CLOB,
     created_at TIMESTAMP NOT NULL
 );
 
@@ -57,4 +59,4 @@ CREATE INDEX idx_logs_created_at
     ON logs(created_at);
 
 CREATE INDEX idx_logs_level
-    ON logs(level);
+    ON logs(id);

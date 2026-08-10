@@ -1,0 +1,39 @@
+package com.dachser.calculator.profit.infrastructure.entity;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.time.Instant;
+import java.util.UUID;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@Entity
+@Table(name = "logs")
+public class ErrorLog {
+
+    @Id
+    private UUID id;
+
+    @Column
+    private String exception;
+
+    @Column
+    private String message;
+
+    @Column
+    private String method;
+
+    @Column
+    private String uri;
+
+    @Lob
+    @Column(name = "stack_trace")
+    private String stackTrace;
+
+    @Column(name = "created_at")
+    private Instant createdAt;
+}
