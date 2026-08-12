@@ -39,8 +39,8 @@ class ProfitCalculatorTest {
         assertThat(profitCalculationEntity)
             .hasNoNullFieldsOrProperties()
             .hasFieldOrPropertyWithValue("totalIncome", new BigDecimal(1000))
-            .hasFieldOrPropertyWithValue("totalCost", new BigDecimal(200))
-            .hasFieldOrPropertyWithValue("profit", new BigDecimal(800))
+            .hasFieldOrPropertyWithValue("totalCost", new BigDecimal(250))
+            .hasFieldOrPropertyWithValue("profit", new BigDecimal(750))
             .hasFieldOrPropertyWithValue("status", PROFIT);
     }
 
@@ -55,8 +55,8 @@ class ProfitCalculatorTest {
         assertThat(profitCalculationEntity)
             .hasNoNullFieldsOrProperties()
             .hasFieldOrPropertyWithValue("totalIncome", new BigDecimal(1000))
-            .hasFieldOrPropertyWithValue("totalCost", new BigDecimal(1100))
-            .hasFieldOrPropertyWithValue("profit", new BigDecimal(-100))
+            .hasFieldOrPropertyWithValue("totalCost", new BigDecimal(1150))
+            .hasFieldOrPropertyWithValue("profit", new BigDecimal(-150))
             .hasFieldOrPropertyWithValue("status", LOSS);
     }
 
@@ -74,8 +74,8 @@ class ProfitCalculatorTest {
         assertThat(profitCalculationEntity)
             .hasNoNullFieldsOrProperties()
             .hasFieldOrPropertyWithValue("totalIncome", new BigDecimal(1800))
-            .hasFieldOrPropertyWithValue("totalCost", new BigDecimal(1300))
-            .hasFieldOrPropertyWithValue("profit", new BigDecimal(500))
+            .hasFieldOrPropertyWithValue("totalCost", new BigDecimal(1400))
+            .hasFieldOrPropertyWithValue("profit", new BigDecimal(400))
             .hasFieldOrPropertyWithValue("status", PROFIT);
     }
 
@@ -90,8 +90,8 @@ class ProfitCalculatorTest {
         assertThat(profitCalculationEntity)
             .hasNoNullFieldsOrProperties()
             .hasFieldOrPropertyWithValue("totalIncome", BigDecimal.ZERO)
-            .hasFieldOrPropertyWithValue("totalCost", new BigDecimal(200))
-            .hasFieldOrPropertyWithValue("profit", new BigDecimal(-200))
+            .hasFieldOrPropertyWithValue("totalCost", new BigDecimal(250))
+            .hasFieldOrPropertyWithValue("profit", new BigDecimal(-250))
             .hasFieldOrPropertyWithValue("status", LOSS);
     }
 

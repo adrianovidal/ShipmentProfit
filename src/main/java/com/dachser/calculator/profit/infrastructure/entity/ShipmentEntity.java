@@ -53,7 +53,7 @@ public class ShipmentEntity {
 
     public BigDecimal getTotalCosts() {
         return this.getCostEntities().stream()
-            .map(CostEntity::getAmount)
+            .map((cost) -> cost.getAmount().add(cost.getAdditionalCost()))
             .reduce(ZERO, BigDecimal::add);
     }
 
