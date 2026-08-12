@@ -10,6 +10,7 @@ import org.junit.jupiter.api.parallel.ExecutionMode;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.math.BigDecimal;
+import java.util.UUID;
 
 import static com.dachser.calculator.profit.infrastructure.entity.IncomeType.PROFIT;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -27,7 +28,7 @@ class ProfitResponseMapperTest {
 
     @Test
     void shouldConverter() {
-        var profitCalculationEntity = ProfitCalculationEntityMock.build();
+        var profitCalculationEntity = ProfitCalculationEntityMock.build(UUID.randomUUID());
         var response = mapper.toResponse(profitCalculationEntity);
 
         assertThat(response)

@@ -10,13 +10,23 @@ import java.util.UUID;
 public class ProfitCalculationEntityMock {
 
     public static ProfitCalculationEntity build() {
-        var profitCalculation = new ProfitCalculationEntity();
-        profitCalculation.setId(UUID.randomUUID());
-        profitCalculation.setTotalIncome(new BigDecimal(1000));
-        profitCalculation.setTotalCost(new BigDecimal(200));
-        profitCalculation.setProfit(new BigDecimal(800));
-        profitCalculation.setStatus(IncomeType.PROFIT);
-        profitCalculation.setCalculatedAt(Instant.now());
-        return profitCalculation;
+        return ProfitCalculationEntity.builder()
+            .totalIncome(new BigDecimal(1000))
+            .totalCost(new BigDecimal(200))
+            .profit(new BigDecimal(800))
+            .status(IncomeType.PROFIT)
+            .calculatedAt(Instant.now())
+            .build();
+    }
+
+    public static ProfitCalculationEntity build(UUID shipmentId) {
+        return ProfitCalculationEntity.builder()
+            .id(shipmentId)
+            .totalIncome(new BigDecimal(1000))
+            .totalCost(new BigDecimal(200))
+            .profit(new BigDecimal(800))
+            .status(IncomeType.PROFIT)
+            .calculatedAt(Instant.now())
+            .build();
     }
 }

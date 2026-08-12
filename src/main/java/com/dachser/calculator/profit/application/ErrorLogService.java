@@ -24,7 +24,13 @@ public class ErrorLogService {
         HttpServletRequest request
     ) {
         log.error("Saving new ErrorLog: {} - {}", ex.getMessage(), request.getRequestURI());
-        ErrorLog log = ErrorLog.builder()
+        ErrorLog log = createErrorLog(ex, request);
+
+        errorLogRepository.save(log);
+    }
+
+    private ErrorLog createErrorLog(Exception ex, HttpServletRequest request) {
+        return ErrorLog.builder()
             .id(UUID.randomUUID())
             .exception(ex.getClass().getName())
             .message(ex.getMessage())
@@ -33,8 +39,6 @@ public class ErrorLogService {
             .stackTrace(getStackTrace(ex))
             .createdAt(Instant.now())
             .build();
-
-        errorLogRepository.save(log);
     }
 
     private String getStackTrace(Exception ex) {

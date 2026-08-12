@@ -9,13 +9,12 @@ import java.util.UUID;
 public class CostEntityMock {
 
     public static CostEntity cost200(UUID shipmentId) {
-        var cost = new CostEntity();
-        cost.setId(shipmentId);
-        cost.setShipmentId(shipmentId);
-        cost.setAmount(new BigDecimal(200));
-        cost.setAdditionalCost(new BigDecimal(50));
-        cost.setCreatedAt(Instant.now());
-        return cost;
+        return CostEntity.builder()
+            .shipmentId(shipmentId)
+            .amount(new BigDecimal(200))
+            .additionalCost(new BigDecimal(50))
+            .createdAt(Instant.now())
+            .build();
     }
 
     public static CostEntity cost1100(UUID shipmentId) {
