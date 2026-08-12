@@ -21,6 +21,7 @@ import static java.math.BigDecimal.ZERO;
 public class ShipmentEntity {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
     @Column
