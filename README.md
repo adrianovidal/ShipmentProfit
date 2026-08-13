@@ -130,6 +130,38 @@ mvn clean verify
 
 The project should include automated tests covering the main business rules and application components.
 
+## 🐳 Docker & Testcontainers (Component tests)
+
+Component tests in the `comp-test` profile use Testcontainers with PostgreSQL. To run those tests locally you need a Docker daemon available on your machine (for Windows, Docker Desktop is recommended).
+
+Prerequisites:
+
+```text
+Docker Desktop (Windows) or Docker Engine (Linux/Mac)
+Docker daemon running
+```
+
+Check Docker is available:
+
+```bash
+docker version
+docker info
+```
+
+Run the component test (Windows PowerShell):
+
+```powershell
+# run a single component test
+.\mvnw.cmd -Dtest="com.dachser.calculator.profit.component.ShipmentControllerCompTest" test
+
+# run all tests (includes component tests)
+.\mvnw.cmd test
+```
+
+Notes:
+- If you cannot run Docker locally, you can run the tests in CI (GitHub Actions/GitLab) which provides Docker.
+- Alternatively, you can run a local Postgres instance and adjust `spring.datasource.*` properties to point to it (the test setup relies on `comp-test` profile and Testcontainers by default).
+
 ## 📁 Project Structure
 
 ```text
