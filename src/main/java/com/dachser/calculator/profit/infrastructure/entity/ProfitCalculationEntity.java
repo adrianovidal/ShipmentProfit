@@ -17,6 +17,7 @@ import java.util.UUID;
 public class ProfitCalculationEntity {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
     @Column(name = "total_income", nullable = false, precision = 19, scale = 2)

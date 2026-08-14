@@ -12,7 +12,7 @@ public abstract class AbstractContainer {
     @DynamicPropertySource
     static void setProperties(DynamicPropertyRegistry registry) {
 
-        PostgresTestContainer postgresTestContainer = PostgresTestContainer.getInstance();
+        var postgresTestContainer = PostgresTestContainer.getInstance();
 
         registry.add("spring.datasource.url", postgresTestContainer::getJdbcUrl);
         registry.add("spring.datasource.username", postgresTestContainer::getUsername);
