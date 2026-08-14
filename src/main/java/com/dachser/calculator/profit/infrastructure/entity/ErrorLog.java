@@ -33,8 +33,7 @@ public class ErrorLog {
     @Column
     private String uri;
 
-    @Lob
-    @Column(name = "stack_trace")
+    @Column(name = "stack_trace", columnDefinition = "text")
     private String stackTrace;
 
     @Column(name = "created_at")

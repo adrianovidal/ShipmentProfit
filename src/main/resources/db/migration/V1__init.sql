@@ -1,3 +1,5 @@
+-- Schema migration generated from schema.sql
+
 CREATE TABLE shipment (
     id UUID PRIMARY KEY,
     description VARCHAR(255),
@@ -53,7 +55,7 @@ CREATE TABLE logs (
     method VARCHAR(20) NOT NULL,
     message VARCHAR(1000) NOT NULL,
     uri VARCHAR(500) NOT NULL,
-    stack_trace CLOB,
+    stack_trace TEXT,
     created_at TIMESTAMP NOT NULL
 );
 

@@ -1,3 +1,5 @@
+-- Data migration generated from data.sql
+
 -- =========================
 -- SHIPMENTS
 -- =========================
